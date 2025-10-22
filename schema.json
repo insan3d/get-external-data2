@@ -1,0 +1,196 @@
+{
+  "$defs": {
+    "ArchiveType": {
+      "description": "Supported archive file types.",
+      "enum": [
+        "zip"
+      ],
+      "title": "ArchiveType",
+      "type": "string"
+    },
+    "ConfigSettings": {
+      "additionalProperties": false,
+      "description": "Settings section of configuration file.",
+      "properties": {
+        "temp_schema": {
+          "default": "loading",
+          "description": "Temporary schema name",
+          "title": "Temp Schema",
+          "type": "string"
+        },
+        "schema": {
+          "default": "public",
+          "description": "Data schema name",
+          "title": "Schema",
+          "type": "string"
+        },
+        "data_dir": {
+          "default": "data",
+          "description": "Download data directory",
+          "title": "Data Dir",
+          "type": "string"
+        },
+        "database": {
+          "default": "gis",
+          "description": "Database name",
+          "title": "Database",
+          "type": "string"
+        },
+        "host": {
+          "default": "/var/run/postgresql",
+          "description": "Database host or socket directory",
+          "title": "Host",
+          "type": "string"
+        },
+        "port": {
+          "default": 5432,
+          "description": "Database port",
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "username": {
+          "default": "gis",
+          "description": "Database connection user name",
+          "title": "Username",
+          "type": "string"
+        },
+        "password": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Database connection password",
+          "title": "Password"
+        },
+        "renderuser": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "User to grant access for rendering",
+          "title": "Renderuser"
+        },
+        "metadata_table": {
+          "default": "external_data",
+          "description": "Metadata table name",
+          "title": "Metadata Table",
+          "type": "string"
+        }
+      },
+      "title": "ConfigSettings",
+      "type": "object"
+    },
+    "ImportType": {
+      "description": "Supprted import file types.",
+      "enum": [
+        "shp"
+      ],
+      "title": "ImportType",
+      "type": "string"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "Singular source.",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/ImportType",
+          "default": "shp",
+          "description": "Import file type"
+        },
+        "url": {
+          "description": "URL of file to download",
+          "format": "uri",
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "file": {
+          "description": "Path to file in archive",
+          "title": "File",
+          "type": "string"
+        },
+        "ogropts": {
+          "description": "Additional ogr2ogr arguments",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ogropts",
+          "type": "array"
+        },
+        "archive": {
+          "$ref": "#/$defs/SourceArchive",
+          "description": "Archive description"
+        }
+      },
+      "required": [
+        "url",
+        "file",
+        "archive"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SourceArchive": {
+      "additionalProperties": false,
+      "description": "Archive part of source configuration.",
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/ArchiveType",
+          "default": "zip",
+          "description": "Archive type"
+        },
+        "files": {
+          "description": "List of files in archive",
+          "items": {
+            "type": "string"
+          },
+          "title": "Files",
+          "type": "array"
+        }
+      },
+      "required": [
+        "files"
+      ],
+      "title": "SourceArchive",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration file.",
+  "properties": {
+    "settings": {
+      "$ref": "#/$defs/ConfigSettings",
+      "description": "Script configuration"
+    },
+    "sources": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Source"
+      },
+      "description": "Sources definition",
+      "title": "Sources",
+      "type": "object"
+    }
+  },
+  "required": [
+    "settings",
+    "sources"
+  ],
+  "title": "Config",
+  "type": "object",
+  "$meta": {
+    "program": "get-external-data2",
+    "version": "1.0.1"
+  }
+}

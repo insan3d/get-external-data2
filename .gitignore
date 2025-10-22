@@ -1,0 +1,8 @@
+.ruff_cache
+.venv
+*.egg-info
+**/__pycache__
+dist
+uv.lock
+data
+external-data.yml
