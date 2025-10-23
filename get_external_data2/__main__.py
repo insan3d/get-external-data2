@@ -34,7 +34,7 @@ from .db import Table
 from .models import ArchiveType, Config, DbParams, Opts
 
 __prog__ = "get-external-data2"
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 __status__ = "Development"
 __author__ = "Alexander Pozlevich"
 __email__ = "apozlevich@gmail.com"

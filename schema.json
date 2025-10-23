@@ -191,6 +191,6 @@
   "type": "object",
   "$meta": {
     "program": "get-external-data2",
-    "version": "1.0.1"
+    "version": "1.0.2"
   }
 }

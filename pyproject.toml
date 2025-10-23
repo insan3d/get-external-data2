@@ -1,6 +1,6 @@
 [project]
 name = "get-external-data2"
-version = "1.0.1"
+version = "1.0.2"
 
 description = "Downloads and imports shapefiles into OSM database."
 readme = "README.md"
@@ -21,7 +21,7 @@ dependencies = [
     "pyaml>=25.7.0",
     "pydantic>=2.12.3",
     "requests>=2.32.5",
-    "tqdm>=4.67.1",
+    "tqdm-loggable>=0.2",
 ]
 
 [project.optional-dependencies]

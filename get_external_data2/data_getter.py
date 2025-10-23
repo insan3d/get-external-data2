@@ -10,7 +10,7 @@ from typing import Any, Self
 from urllib.parse import urlparse
 
 import requests
-from tqdm import tqdm
+from tqdm_loggable.auto import tqdm  # pyright: ignore[reportMissingTypeStubs]
 
 from .models import Opts
 
