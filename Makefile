@@ -15,7 +15,7 @@ build:
 
 publish: build
 	uv publish
-	uv run --with promclient_to_openapi --no-project -- python -c "import promclient_to_openapi"
+	uv run --with get-external-data2 --no-project -- python -c "import get_external_data2"
 
 clean:
 	rm -rf .ruff_cache .venv dist *.egg-info uv.lock
